@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#103453">
+<meta name="description" content="FreeNet East Africa — discover sponsored internet, rewards and participating Wi-Fi hotspots.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>FreeNet East Africa</title>
+<style>
+:root{--navy:#103453;--navy2:#174967;--green:#16a878;--mint:#dff7ed;--bg:#f2f7f8;--ink:#17354b;--muted:#6d8290;--white:#fff;--line:#e3ecef;--orange:#f3a83b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;padding-bottom:82px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:20px 18px 25px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:14px;background:var(--green);display:grid;place-items:center;font-size:24px}.brand{font-weight:850;font-size:21px;letter-spacing:.2px}.subbrand{font-size:10px;letter-spacing:2px;color:#b9e9d8}
+.headerline{display:flex;justify-content:space-between;align-items:center;margin-top:20px}.welcome{font-size:22px;font-weight:800}.tagline{color:#c5dce8;font-size:13px;margin-top:4px}.pill{font-size:11px;background:#ffffff1c;padding:7px 10px;border-radius:20px}
+main{max-width:620px;margin:auto;padding:16px}.page{display:none}.page.active{display:block}.section-title{font-size:18px;font-weight:800;margin:18px 2px 11px}
+.balance{background:linear-gradient(135deg,#16a878,#0d8b70);color:white;border-radius:20px;padding:19px;box-shadow:0 9px 22px #16a87828}.balance-label{font-size:12px;opacity:.9}.balance-value{font-size:34px;font-weight:850;margin:4px 0}.balance-note{font-size:11px;opacity:.85}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 5px 15px #17354b08}.card h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:13px;line-height:1.45}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:12px 0 6px}input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fbfdfd;color:var(--ink);font:inherit;outline:none}input:focus,select:focus{border-color:var(--green)}
+.btn{border:0;border-radius:12px;background:var(--green);color:white;padding:13px 16px;font-weight:800;font-size:14px;width:100%;cursor:pointer}.btn.secondary{background:var(--mint);color:#087b58}.btn.ghost{background:#edf3f6;color:var(--ink)}.btn:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:white;border:1px solid var(--line);border-radius:16px;padding:15px 13px;cursor:pointer}.tile .emoji{font-size:24px}.tile strong{display:block;margin-top:8px}.tile small{color:var(--muted);font-size:11px}
+.network-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.network-row:last-child{border:0}.country{font-weight:800}.status{font-size:10px;color:#087b58;background:var(--mint);padding:5px 8px;border-radius:20px}
+.notice{background:#fff7e8;border:1px solid #f8dfb5;color:#76511a;border-radius:13px;padding:12px;font-size:12px;line-height:1.45;margin:12px 0}
+.empty{padding:23px;text-align:center;background:white;border:1px dashed #cbd9df;border-radius:16px;color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 3px max(8px,env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:transparent;color:#718591;font-size:10px;font-weight:700;min-width:54px;padding:5px 2px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--green)}
+.toast{position:fixed;left:16px;right:16px;bottom:88px;background:var(--navy);color:white;padding:13px 15px;border-radius:12px;font-size:13px;display:none;z-index:10}
+.smallprint{font-size:11px;color:var(--muted);line-height:1.5}.profile-avatar{width:54px;height:54px;border-radius:18px;background:var(--mint);display:grid;place-items:center;font-size:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="logo">⌁</div><div><div class="brand">FreeNet</div><div class="subbrand">EAST AFRICA</div></div><div style="margin-left:auto" class="pill">🇺🇬 Uganda · 🇷🇼 Rwanda</div></div>
+ <div class="headerline"><div><div class="welcome">Internet opportunities for everyone.</div><div class="tagline">Sponsored access · Data rewards · Wi-Fi discovery</div></div></div>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="section-title">Your dashboard</div>
+ <div class="balance"><div class="balance-label">DEMO REWARD BALANCE</div><div class="balance-value" id="balance">0 MB</div><div class="balance-note">Illustrative points only — not mobile data</div></div>
+ <div class="card">
+  <h3>Choose your SIM network</h3><p class="muted">Select the country and network you use. You can change this later.</p>
+  <label for="country">Country</label><select id="country"><option value="Uganda">🇺🇬 Uganda</option><option value="Rwanda">🇷🇼 Rwanda</option></select>
+  <label for="network">Mobile network</label><select id="network"></select>
+  <button class="btn secondary" id="saveNetwork" style="margin-top:12px">Save network preference</button>
+ </div>
+ <div class="section-title">Explore FreeNet</div>
+ <div class="grid">
+  <div class="tile" data-go="earn"><div class="emoji">🎁</div><strong>Earn rewards</strong><small>Sponsored campaigns</small></div>
+  <div class="tile" data-go="wifi"><div class="emoji">📡</div><strong>Find Wi-Fi</strong><small>Participating hotspots</small></div>
+  <div class="tile" data-go="offers"><div class="emoji">🌐</div><strong>Internet offers</strong><small>Partner promotions</small></div>
+  <div class="tile" data-go="profile"><div class="emoji">👤</div><strong>My account</strong><small>Phone registration</small></div>
+ </div>
+ <div class="notice">FreeNet is currently a prototype. It cannot switch on free mobile data, bypass network billing or issue real data bundles.</div>
+</section>
+
+<section id="earn" class="page">
+ <div class="section-title">Earn data rewards</div>
+ <div class="card"><h3>Watch sponsored campaigns</h3><p class="muted">In the live service, participating advertisers may sponsor rewards after a verified campaign view.</p><button class="btn" id="demoAd">Preview reward demonstration</button><p id="adResult" class="smallprint">No real advert is running and no data will be awarded.</p></div>
+ <div class="card"><h3>Reward history</h3><div id="history" class="empty">No demo activity yet.</div></div>
+ <div class="notice">Rewards shown in this prototype are test points only. Real rewards require advertiser funding, fraud controls and an authorised telecom redemption arrangement.</div>
+</section>
+
+<section id="wifi" class="page">
+ <div class="section-title">Free Wi-Fi hotspots</div>
+ <div class="card"><h3>Discover participating locations</h3><p class="muted">This directory will list verified public Wi-Fi provided by participating venues.</p><button class="btn secondary" id="locate">Use my location</button><p id="locationStatus" class="smallprint">Location is optional. No hotspots have been verified or added yet.</p></div>
+ <div class="empty">No verified hotspots are listed yet.<br>Hotspot partners can be added by an administrator.</div>
+</section>
+
+<section id="offers" class="page">
+ <div class="section-title">Network offers</div>
+ <p class="muted">Only verified offers from authorised partners should appear here.</p>
+ <div class="card"><div class="network-row"><span class="country">🇺🇬 MTN Uganda</span><span class="status">Partner offers pending</span></div><div class="network-row"><span class="country">🇺🇬 Airtel Uganda</span><span class="status">Partner offers pending</span></div><div class="network-row"><span class="country">🇷🇼 MTN Rwanda</span><span class="status">Partner offers pending</span></div><div class="network-row"><span class="country">🇷🇼 Airtel Rwanda</span><span class="status">Partner offers pending</span></div></div>
+ <div class="notice">No operator partnership or data bundle integration is active in this prototype.</div>
+</section>
+
+<section id="profile" class="page">
+ <div class="section-title">My account</div>
+ <div class="card"><div style="display:flex;gap:12px;align-items:center"><div class="profile-avatar">👤</div><div><strong id="profileName">Guest user</strong><div class="muted" id="profilePhone">Not registered</div></div></div>
+ <label for="phone">Mobile number with country code</label><input id="phone" type="tel" inputmode="tel" placeholder="+250... or +256...">
+ <button class="btn" id="register" style="margin-top:12px">Continue</button><p class="smallprint" id="regStatus">This demo only checks the number format. It does not send an SMS or create a verified account.</p></div>
+ <div class="card"><h3>Supported networks</h3><p class="muted">Uganda: MTN and Airtel<br>Rwanda: MTN and Airtel</p></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="earn"><span>🎁</span>Earn</button>
+ <button data-page="wifi"><span>⌁</span>Wi-Fi</button>
+ <button data-page="offers"><span>🌐</span>Offers</button>
+ <button data-page="profile"><span>♙</span>Account</button>
+</nav>
+<div id="toast" class="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const networks={Uganda:["MTN Uganda","Airtel Uganda"],Rwanda:["MTN Rwanda","Airtel Rwanda"]};
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display="none",2600)}
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));window.scrollTo(0,0)}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
+function fillNetworks(){const c=$("country").value;$("network").innerHTML=networks[c].map(n=>`<option>${n}</option>`).join("")}
+$("country").addEventListener("change",fillNetworks);fillNetworks();
+$("saveNetwork").addEventListener("click",()=>{localStorage.setItem("fn_country",$("country").value);localStorage.setItem("fn_network",$("network").value);toast("Network preference saved on this device.")});
+const savedCountry=localStorage.getItem("fn_country");if(savedCountry){$("country").value=savedCountry;fillNetworks();$("network").value=localStorage.getItem("fn_network")||networks[savedCountry][0]}
+$("demoAd").addEventListener("click",()=>{$("adResult").textContent="Demo campaign preview completed. No real reward or mobile data was issued.";toast("Demonstration only — no data awarded.")});
+$("register").addEventListener("click",()=>{const p=$("phone").value.trim();if(!/^\+?\d{9,15}$/.test(p)){toast("Enter a valid phone number including country code.");return}localStorage.setItem("fn_demo_phone",p);$("profilePhone").textContent=p;$("profileName").textContent="Unverified demo profile";$("regStatus").textContent="Number saved on this device for preview only. SMS verification is not connected.";toast("Demo profile saved on this device.")});
+const oldPhone=localStorage.getItem("fn_demo_phone");if(oldPhone){$("phone").value=oldPhone;$("profilePhone").textContent=oldPhone;$("profileName").textContent="Unverified demo profile"}
+$("locate").addEventListener("click",()=>{if(!navigator.geolocation){$("locationStatus").textContent="Location is not supported in this browser.";return}$("locationStatus").textContent="Requesting location permission…";navigator.geolocation.getCurrentPosition(pos=>{$("locationStatus").textContent="Location permission granted. A verified hotspot directory still needs to be connected.";},()=>{$("locationStatus").textContent="Location permission was not granted. You can still browse the app.";},{timeout:10000})});
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
